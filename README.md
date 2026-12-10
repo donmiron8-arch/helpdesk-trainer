@@ -1,44 +1,48 @@
    # Helpdesk Trainer
-Interactive training simulator for customer support specialists.
+Интерактивный тренажёр для стажировки специалистов клиентской поддержки.
 
-The project is based on real work and internship experience in customer support.
+Проект вырос из реального опыта работы и стажировки в саппорте.
+Главная причина его появления — новичкам бывает сложно быстро освоиться в базе знаний компании.
 
-The main reason for creating this project was the difficulty of adapting new employees to the company's knowledge base.
+
+   ## Какие проблемы выявила стажировка:
+
+- Отсутствие понятной структуры в базе знаний;
+- Поиск работает некорректно, в некоторых случаях вообще не срабатывает;
+- Часть ссылок и макросов устарела или сломана;
+- На поиск информации уходит слишком много времени.
 
 
-   ## During the internship, the following problems were identified:
+Тренажёр создан для того, чтобы новые сотрудники поддержки быстрее вливались в работу и закрепляли основные сценарии общения с клиентами.
 
-- lack of a clear knowledge base structure;
-- incorrect search functionality;
-- partially broken links and macros;
-- too much time spent searching for information.
-- The project is designed to help support specialists adapt faster and reinforce core customer support workflows.
 
-   ## Features
+   ## Что уже реализовано:
 
-training mode with random questions;
-responsive interface.
+- Два режима тренировки (уровни сложности) со случайными вопросами:
+        - Лёгкий — случайные вопросы по выбранной теме;
+        - Сложный — случайные вопросы сразу по всем темам.
+- Адаптивный интерфейс;
+- Переключение экранов без перезагрузки страницы (SPA-подход).
 
-   ## Technologies
+
+   ## Технологии:
+
 HTML;
 CSS;
 JavaScript.
 
-   ## Planned Features
 
-- question categories;
-- difficulty levels:
-    Easy: random questions from a selected topic;
-    Hard: random questions from all topics;
-- response time training timer;
-- learning statistics;
-- progress saving;
-- Node.js backend;
-- user authentication using trainee information;
-- Project Status;
-- Implementing Screen Switching Logic.
+   ## Что планируется внедрить:
 
-   ## The project is currently under active development.
+- Подключение таймера;
+- Режим сессии (сеанс);
+- Сохранение результатов сессии с возможностью просмотра статистики;
+- Авторизация стажёра;
+- Бэкенд на Node.js;
+    
 
-   ## Author
-   Miron Yurin
+   ## Проект находится в активной разработке.
+
+
+   ## Автор
+   Мирон Юрин
