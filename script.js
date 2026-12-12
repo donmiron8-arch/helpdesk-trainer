@@ -119,18 +119,23 @@ const inputText = document.getElementById('answer-input');
 const screens = document.querySelectorAll('[data-screen]');              
 const btnNav = document.querySelectorAll('[data-target]');
 const theme = document.querySelectorAll('.difficulty-option');
+let currentQuestions = [...questions];
+
 const filtered = (arr, queryTheme) => {                              
   return arr.filter(item => item.category.includes(queryTheme));
 }
                                                                        
 const handleThemeClick = (e) => {                                       
-  if(e.target.id === 'level-easy' || e.target.id === 'level-hard') {
+  if(e.target.id === 'level-easy') {
+    return;
+  } else if(e.target.id === 'level-hard') {
+    currentQuestions = [...questions];
         return;
       }                                                         
       e.preventDefault();
       const queryTheme = e.target.textContent.trim();
-      filtered(questions, queryTheme);
-};
+      currentQuestions = filtered(questions, queryTheme);
+    };
 
 theme.forEach((item) => {
     item.addEventListener('click', (handleThemeClick));
@@ -160,17 +165,15 @@ btnNav.forEach((button) => {
   button.addEventListener('click', (handleScreenClick));
 })       
 
-let copy = [...questions];
-
 const randomQuestion = (count) => {
-  if (copy.length === 0) {
-    copy = [...questions];
+  if (currentQuestions.length === 0) {
+    return [];
   }
   let result = [];
-  for (let i = 0; i < count && copy.length > 0; i++) {
-    let random = Math.floor(Math.random() * copy.length);
-    result.push(copy[random]);
-    copy.splice(random, 1);
+  for (let i = 0; i < count && currentQuestions.length > 0; i++) {
+    let random = Math.floor(Math.random() * currentQuestions.length);
+    result.push(currentQuestions[random]);
+    currentQuestions.splice(random, 1);
   }
   return result;
 };
